@@ -1,0 +1,44 @@
+### Listar todos (200)
+GET http://localhost:3000/productos
+
+### Buscar por id (200)
+GET http://localhost:3000/productos/1
+
+### Id con formato inválido (400)
+GET http://localhost:3000/productos/abc
+
+### Id inexistente (404)
+GET http://localhost:3000/productos/999
+
+### Crear (201)
+POST http://localhost:3000/productos
+Content-Type: application/json
+
+{ "nombre": "Lavandina", "categoria": "LIMPIEZA", "precio": 1200, "stock": 5 }
+
+### Crear con datos inválidos (400)
+POST http://localhost:3000/productos
+Content-Type: application/json
+
+{ "nombre": "Galletitas", "categoria": "OTRA", "precio": 800, "stock": 3 }
+
+### JSON mal formado (400)
+POST http://localhost:3000/productos
+Content-Type: application/json
+
+{ "nombre": "roto",
+
+### Actualizar (200)
+PUT http://localhost:3000/productos/1
+Content-Type: application/json
+
+{ "precio": 2800 }
+
+### Actualizar inexistente (404)
+PUT http://localhost:3000/productos/999
+Content-Type: application/json
+
+{ "precio": 100 }
+
+### Ruta inexistente (404)
+GET http://localhost:3000/nada
