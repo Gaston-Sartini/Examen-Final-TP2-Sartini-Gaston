@@ -1,0 +1,24 @@
+{
+  "name": "examen-final-tp2-sartini-gaston",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Gaston-Sartini/Examen-Final-TP2-Sartini-Gaston.git"
+  },
+  "keywords": [],
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Gaston-Sartini/Examen-Final-TP2-Sartini-Gaston/issues"
+  },
+  "homepage": "https://github.com/Gaston-Sartini/Examen-Final-TP2-Sartini-Gaston#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
