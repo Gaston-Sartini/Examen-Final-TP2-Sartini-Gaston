@@ -1,4 +1,4 @@
-import { getProductosDao } from "./daoFactory.js";
+import { getProductosDao } from "../dao/daoFactory.js";
 import makeProductoUseCases from "../useCases/productos/makeProductoUseCases.js";
 import ProductosController from "../controllers/ProductosController.js";
 import createRouter from "../routes/index.js";

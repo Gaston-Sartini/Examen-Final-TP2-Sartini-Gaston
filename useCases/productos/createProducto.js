@@ -1,9 +1,7 @@
-import { validarProducto, crearProducto } from "../../models/Producto.js";
-
-// Caso de uso: crear un producto. Valida con el modelo y lo guarda.
+// Caso de uso: crear un producto.
+// El formato ya lo validó el schema; acá irían las reglas de negocio (ej: nombre repetido -> 409).
 async function createProducto(data, dao) {
-  validarProducto(data);
-  return dao.save(crearProducto(data));
+  return dao.save(data);
 }
 
 export default createProducto;

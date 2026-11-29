@@ -15,18 +15,18 @@ El servidor corre en `http://localhost:3000`. Las pruebas están en `requests.ht
 |---|---|
 | `index.js` | Levanta el servidor (`listen`). |
 | `app.js` | Arma Express: middlewares, router, 404 y errorHandler. |
-| `factories/` | `daoFactory` elige el DAO; `container` arma DAO → casos de uso → controller → router. |
+| `container/` | Composition root: arma DAO → casos de uso → controller → router. |
 | `routes/` | Rutas por recurso; reciben el controller ya armado. |
 | `controllers/` | Traducen HTTP ↔ casos de uso y ponen los códigos de estado. |
 | `useCases/` | Lógica de negocio y la factory `makeXxxUseCases(dao)`. |
-| `models/` | Forma de la entidad y validación de sus datos (negocio). |
-| `dao/` | Persistencia en memoria. |
+| `schemas/` | Forma de la entidad y validación de sus datos (sin Zod, con regex). |
+| `dao/` | Persistencia en memoria y `daoFactory`, que elige qué DAO se usa. |
 | `services/` | Servicio de mails (simulado). |
-| `middlewares/` | `logger`, `validate` (regex), `notFound`, `errorHandler`. |
+| `middlewares/` | `logger`, `validate(schema, target)`, `notFound`, `errorHandler`. |
 | `errors/AppError.js` | Error con `statusCode`. |
 
 ## Flujo de una petición
-`ruta → validate (formato de id y body) → controller → caso de uso (valida con el modelo) → DAO`
+`ruta → validate(schema) → controller → caso de uso (reglas de negocio) → DAO`
 
 Los errores se lanzan como `new AppError(mensaje, status)`. El `errorHandler` responde `{ "errorMsg": "..." }` con ese status.
 

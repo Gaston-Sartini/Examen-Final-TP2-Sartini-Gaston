@@ -2,7 +2,7 @@ import express from "express";
 import logger from "./middlewares/logger.js";
 import notFound from "./middlewares/notFound.js";
 import errorHandler from "./middlewares/errorHandler.js";
-import buildRouter from "./factories/container.js";
+import buildRouter from "./container/container.js";
 
 // Arma la aplicación Express (sin levantar el servidor)
 const app = express();

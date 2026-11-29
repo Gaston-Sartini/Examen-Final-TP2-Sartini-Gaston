@@ -1,4 +1,4 @@
-import ProductosMemoryDao from "../dao/ProductosMemoryDao.js";
+import ProductosMemoryDao from "./ProductosMemoryDao.js";
 
 // Factory de DAOs: único lugar que decide qué implementación se usa (hoy, memoria RAM).
 const productosIniciales = [
