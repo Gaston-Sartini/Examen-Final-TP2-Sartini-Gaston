@@ -2,6 +2,13 @@ import ValidationError from "../errors/ValidationError.js";
 
 // Schema del dron (modelo): define su forma y sus reglas de validación (sin Zod).
 // Es negocio puro: no conoce Express, HTTP ni el DAO.
+//
+// La validación está acá y no en un middleware validate(schema) en la ruta, como en clase por lo siguiente:
+// El enunciado dice: "La validación de datos es una parte importante del negocio. Observar cómo y
+// dónde realizarla", y pide "modelos". Por eso valida el modelo y lo invoca el caso de uso
+// (reportarUbicacion) ANTES de guardar: si un dato es inválido no se modifica nada, como pide la
+// consigna. El modelo lanza ValidationError (sin statusCode) y el errorHandler lo traduce a
+// 400 { guardado: false, errorMsg }.
 
 const ID_REGEX = /^[A-Za-z0-9]{6}$/; // 6 caracteres alfanuméricos, ej: "DRN105"
 
