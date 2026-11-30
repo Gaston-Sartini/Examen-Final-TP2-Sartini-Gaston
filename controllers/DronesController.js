@@ -1,5 +1,5 @@
 // Controlador de drones: traduce HTTP <-> casos de uso. No conoce los DAOs.
-// Los errores que lanzan los casos de uso llegan solos al errorHandler (Express 5).
+// Los errores (incluido el ValidationError del modelo) llegan solos al errorHandler (Express 5).
 class DronesController {
   #useCases;
 
@@ -7,9 +7,10 @@ class DronesController {
     this.#useCases = useCases;
   }
 
-  // POST /drones
+  // POST /drones: 201 si el dron es nuevo, 200 si se actualizó su último reporte
   reportarUbicacion = async (req, res) => {
-    res.status(201).json(await this.#useCases.reportarUbicacion(req.body));
+    const { creado, ...respuesta } = await this.#useCases.reportarUbicacion(req.body);
+    res.status(creado ? 201 : 200).json(respuesta); // body: { guardado, alerta } como pide la consigna
   };
 
   // GET /drones

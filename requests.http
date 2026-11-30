@@ -1,10 +1,10 @@
-### Reporte encima del Helipuerto (Z01): guarda y alerta a 0 m (201)
+### Reporte encima del Helipuerto (Z01): dron nuevo, guarda y alerta a 0 m (201)
 POST http://localhost:3000/drones
 Content-Type: application/json
 
 { "id": "DRN105", "latitud": -34.6037, "longitud": -58.3816, "altura": 45 }
 
-### Mismo dron, se mueve lejos de todas las zonas: actualiza y sin alerta (201, alerta: null)
+### Mismo dron, se mueve lejos de todas las zonas: actualiza y sin alerta (200, alerta: null)
 POST http://localhost:3000/drones
 Content-Type: application/json
 
@@ -36,6 +36,12 @@ POST http://localhost:3000/drones
 Content-Type: application/json
 
 { "id": "DRN105", "latitud": "-34.6037", "longitud": -58.3816, "altura": 45 }
+
+### Latitud fuera de rango (400, guardado: false)
+POST http://localhost:3000/drones
+Content-Type: application/json
+
+{ "id": "DRN105", "latitud": -95, "longitud": -58.3816, "altura": 45 }
 
 ### Altura negativa (400, guardado: false)
 POST http://localhost:3000/drones

@@ -1,11 +1,9 @@
-// Error de la aplicación: lleva el mensaje y el código HTTP que debe devolverse.
-// "extra" son campos que se suman a la respuesta de error (ej: { guardado: false } que pide la consigna).
+// Error HTTP: lleva el mensaje y el código de estado a devolver.
 class AppError extends Error {
-  constructor(message, statusCode = 400, extra = {}) {
+  constructor(message, statusCode = 400) {
     super(message);
     this.name = "AppError";
     this.statusCode = statusCode;
-    this.extra = extra;
   }
 }
 
