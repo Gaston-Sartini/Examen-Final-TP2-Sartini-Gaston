@@ -1,10 +1,10 @@
 import { Router } from "express";
-import createProductosRouter from "./productosRoutes.js";
+import createDronesRouter from "./dronesRoutes.js";
 
 // Router principal: monta cada recurso en su ruta
-function createRouter({ productosController }) {
+function createRouter({ dronesController }) {
   const router = Router();
-  router.use("/productos", createProductosRouter(productosController));
+  router.use("/drones", createDronesRouter(dronesController));
   return router;
 }
 

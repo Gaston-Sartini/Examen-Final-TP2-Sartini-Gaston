@@ -1,44 +1,53 @@
-### Listar todos (200)
-GET http://localhost:3000/productos
-
-### Buscar por id (200)
-GET http://localhost:3000/productos/1
-
-### Id con formato inválido (400)
-GET http://localhost:3000/productos/abc
-
-### Id inexistente (404)
-GET http://localhost:3000/productos/999
-
-### Crear (201)
-POST http://localhost:3000/productos
+### Reporte encima del Helipuerto (Z01): guarda y alerta a 0 m (201)
+POST http://localhost:3000/drones
 Content-Type: application/json
 
-{ "nombre": "Lavandina", "categoria": "LIMPIEZA", "precio": 1200, "stock": 5 }
+{ "id": "DRN105", "latitud": -34.6037, "longitud": -58.3816, "altura": 45 }
 
-### Crear con datos inválidos (400)
-POST http://localhost:3000/productos
+### Mismo dron, se mueve lejos de todas las zonas: actualiza y sin alerta (201, alerta: null)
+POST http://localhost:3000/drones
 Content-Type: application/json
 
-{ "nombre": "Galletitas", "categoria": "OTRA", "precio": 800, "stock": 3 }
+{ "id": "DRN105", "latitud": -34.6200, "longitud": -58.4000, "altura": 45 }
 
-### JSON mal formado (400)
-POST http://localhost:3000/productos
+### Cerca del Hospital (Z02) pero por encima de su altura máxima de 100: sin alerta (201, alerta: null)
+POST http://localhost:3000/drones
 Content-Type: application/json
 
-{ "nombre": "roto",
+{ "id": "DRN200", "latitud": -34.6061, "longitud": -58.3851, "altura": 110 }
 
-### Actualizar (200)
-PUT http://localhost:3000/productos/1
+### Cerca del Hospital (Z02) y por debajo de 100: alerta Z02 (201)
+POST http://localhost:3000/drones
 Content-Type: application/json
 
-{ "precio": 2800 }
+{ "id": "DRN300", "latitud": -34.6061, "longitud": -58.3851, "altura": 60 }
 
-### Actualizar inexistente (404)
-PUT http://localhost:3000/productos/999
+### Listar drones con su última posición, altura y fecha (200)
+GET http://localhost:3000/drones
+
+### Id con 5 caracteres (400, guardado: false)
+POST http://localhost:3000/drones
 Content-Type: application/json
 
-{ "precio": 100 }
+{ "id": "DRN10", "latitud": -34.6037, "longitud": -58.3816, "altura": 45 }
+
+### Latitud no numérica (400, guardado: false)
+POST http://localhost:3000/drones
+Content-Type: application/json
+
+{ "id": "DRN105", "latitud": "-34.6037", "longitud": -58.3816, "altura": 45 }
+
+### Altura negativa (400, guardado: false)
+POST http://localhost:3000/drones
+Content-Type: application/json
+
+{ "id": "DRN105", "latitud": -34.6037, "longitud": -58.3816, "altura": -5 }
+
+### JSON mal formado (400, guardado: false)
+POST http://localhost:3000/drones
+Content-Type: application/json
+
+{ "id": "roto",
 
 ### Ruta inexistente (404)
 GET http://localhost:3000/nada

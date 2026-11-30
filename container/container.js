@@ -1,15 +1,16 @@
-import { getProductosDao } from "../dao/daoFactory.js";
-import makeProductoUseCases from "../useCases/productos/makeProductoUseCases.js";
-import ProductosController from "../controllers/ProductosController.js";
+import { getDronesDao, getZonasDao } from "../dao/daoFactory.js";
+import makeDronUseCases from "../useCases/drones/makeDronUseCases.js";
+import DronesController from "../controllers/DronesController.js";
 import createRouter from "../routes/index.js";
 
-// Composition root: arma DAO -> casos de uso -> controlador -> router.
+// Composition root: arma DAOs -> casos de uso -> controlador -> router.
 function buildRouter() {
-  const productosDao = getProductosDao();
-  const productosUseCases = makeProductoUseCases(productosDao);
-  const productosController = new ProductosController(productosUseCases);
+  const dronesDao = getDronesDao();
+  const zonasDao = getZonasDao(); // el POST lo necesita para comparar el dron con las zonas
 
-  return createRouter({ productosController });
+  const dronesController = new DronesController(makeDronUseCases({ dronesDao, zonasDao }));
+
+  return createRouter({ dronesController });
 }
 
 export default buildRouter;
